@@ -5,6 +5,7 @@ import { extname, join } from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const types = {
+  '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8',
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
   '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2',
@@ -15,7 +16,7 @@ const host = process.env.HOST ?? '127.0.0.1';
 createServer(async (req, res) => {
   const resource = req.url.split('?')[0];
   const path = resource === '/' ? '/index.html' : resource;
-  const allowed = /^\/(?:index\.html|404\.html|work\/[a-z-]+\.html|assets\/(?:images\/|fonts\/)?[a-z\d-]+\.[a-z\d]+)$/;
+  const allowed = /^\/(?:index\.html|404\.html|robots\.txt|sitemap\.xml|work\/[a-z-]+\.html|assets\/(?:images\/|fonts\/)?[a-z\d-]+\.[a-z\d]+)$/;
   if (!['GET', 'HEAD'].includes(req.method)) {
     res.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;

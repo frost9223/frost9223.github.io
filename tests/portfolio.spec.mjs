@@ -193,3 +193,23 @@ test('missing paths serve a recovery page and the local preview omits tooling', 
     expect((await request.get(path)).status()).toBe(404);
   }
 });
+
+test('the sitemap lists exactly the public canonical pages and the 404 stays out', async ({ page, request }) => {
+  const site = 'https://frost9223.github.io';
+  const robots = await request.get('/robots.txt');
+  expect(await robots.text()).toContain('Sitemap: ' + site + '/sitemap.xml');
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  const locations = await page.evaluate(xml => {
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    return Array.from(doc.querySelectorAll('urlset url loc'), el => el.textContent);
+  }, await sitemap.text());
+  expect(locations.sort()).toEqual(pages.map(path => site + path).sort());
+  for (const path of pages) {
+    await page.goto(path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', site + path);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', site + path);
+  }
+  await page.goto('/not-found');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+});
