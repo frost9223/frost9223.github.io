@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>North Signal | Alex Frost</title>
+  <meta name="description" content="Try a simulated trade reload and see why a Playwright test checks every saved trade, even when the count stays the same.">
+  <link rel="canonical" href="https://frost9223.github.io/work/north-signal.html">
+  <meta property="og:title" content="North Signal | Alex Frost">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Try a simulated trade reload and see why a Playwright test checks every saved trade, even when the count stays the same.">
+  <meta property="og:url" content="https://frost9223.github.io/work/north-signal.html">
+  <meta property="og:image" content="https://frost9223.github.io/assets/images/north-signal.png">
+  <meta property="og:image:alt" content="North Signal synthetic BTC-USD price chart with a 2.43% increase over two hours.">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/case.css">
+  <script type="module" src="../assets/demos.js"></script>
+</head>
+<body id="top" class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html" aria-label="Alex Frost home">
+        <img src="../assets/mark.svg" width="40" height="33" alt=""><span>Alex Frost</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="github-link" href="https://github.com/frost9223" aria-label="Alex Frost on GitHub">
+        <svg class="icon github" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>
+        <span>GitHub</span>
+        <svg class="icon to-site" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a href="../index.html#projects" class="back text-link">
+        <svg class="icon left" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+        All projects
+      </a>
+      <section class="case-head" aria-labelledby="title">
+        <div>
+          <h1 id="title">North Signal<span>.</span></h1>
+          <p>North Signal lets people practice trading Bitcoin and Ethereum with simulated funds. I worked on the Python backend and on browser tests that check whether trades survive a switch between devices.</p>
+          <ul class="tags" aria-label="Technologies"><li>Python</li><li>Flask</li><li>SQLite</li><li>Playwright</li></ul>
+          <div class="actions">
+            <a class="button primary" href="#example">See the reload test
+              <svg class="icon down" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+            </a>
+            <a class="button outline" href="https://github.com/frost9223/Coinbase-paper-agent">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>
+              View code
+            </a>
+          </div>
+        </div>
+        <a class="screen" href="../assets/images/north-signal.png" aria-label="View full-size North Signal screenshot">
+          <img src="../assets/images/north-signal.png" width="1184" height="490" alt="North Signal synthetic BTC-USD price chart with a 2.43% increase over two hours.">
+        </a>
+      </section>
+    </div>
+    <section id="example" class="experiment section" aria-labelledby="problem">
+      <div class="wrap">
+        <div class="explanation">
+          <p class="mono">Test walkthrough</p>
+          <h2 id="problem">Did the same trades come back?</h2>
+          <p>A count of two can hide a wrong price. North Signal’s Playwright test compares the full portfolio exported from two separate browser sessions, including trades and balances.</p>
+          <p>This smaller example uses two fictional trades. Switch between a clean reload and one with a one-cent change to the sell price. Watch which check catches it.</p>
+          <a class="text-link" href="https://github.com/frost9223/Coinbase-paper-agent/blob/main/tests/browser_smoke.py#L248-L263">Read the Playwright test <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>
+        </div>
+        <div class="demo" data-demo="trades" hidden>
+          <fieldset>
+            <legend>Simulate a reload</legend>
+            <div class="choices">
+              <label><input type="radio" name="reload" value="same"><span>As saved</span></label>
+              <label><input type="radio" name="reload" value="changed" checked><span>Change one price</span></label>
+            </div>
+          </fieldset>
+          <table aria-label="Simulated trade prices before and after reloading">
+            <thead><tr><th scope="col">Trade</th><th scope="col">Saved</th><th scope="col">Reloaded</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Buy</th><td></td><td></td></tr>
+              <tr><th scope="row">Sell</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="checks" role="status" aria-atomic="true">
+            <p data-count></p>
+            <p data-record></p>
+          </div>
+        </div>
+        <noscript><div class="demo">Two trades were saved. After a simulated reload, the sell price reads $115.01 instead of $115.00. The count still matches, but comparing the actual records catches the extra cent.</div></noscript>
+      </div>
+    </section>
+    <div class="case-end wrap">
+      <span class="mono">Next project</span>
+      <a class="text-link" href="devpilot.html">DevPilot AI
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Alex Frost</span>
+      <a href="https://github.com/frost9223"><svg class="icon github" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>GitHub</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

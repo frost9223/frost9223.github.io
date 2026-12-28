@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>DevPilot AI | Alex Frost</title>
+  <meta name="description" content="Try the free-shipping boundary in DevPilot AI, a Python debugging lab that checks 10,001 possible checkout subtotals.">
+  <link rel="canonical" href="https://frost9223.github.io/work/devpilot.html">
+  <meta property="og:title" content="DevPilot AI | Alex Frost">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="Try the free-shipping boundary in DevPilot AI, a Python debugging lab that checks 10,001 possible checkout subtotals.">
+  <meta property="og:url" content="https://frost9223.github.io/work/devpilot.html">
+  <meta property="og:image" content="https://frost9223.github.io/assets/images/devpilot.png">
+  <meta property="og:image:alt" content="DevPilot AI dashboard with a sample issue queue and an option to investigate a free shipping error.">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/case.css">
+  <script type="module" src="../assets/demos.js"></script>
+</head>
+<body id="top" class="case">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="../index.html" aria-label="Alex Frost home">
+        <img src="../assets/mark.svg" width="40" height="33" alt=""><span>Alex Frost</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="github-link" href="https://github.com/frost9223" aria-label="Alex Frost on GitHub">
+        <svg class="icon github" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>
+        <span>GitHub</span>
+        <svg class="icon to-site" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <a href="../index.html#projects" class="back text-link">
+        <svg class="icon left" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+        All projects
+      </a>
+      <section class="case-head" aria-labelledby="title">
+        <div>
+          <h1 id="title">DevPilot AI<span>.</span></h1>
+          <p>DevPilot AI is a debugging lab for practicing code review. It runs the original and fixed versions of checkout code side by side so you can reproduce a bug and check what a patch changes.</p>
+          <ul class="tags" aria-label="Technologies"><li>FastAPI</li><li>TypeScript</li><li>React</li><li>Python</li></ul>
+          <div class="actions">
+            <a class="button primary" href="#example">See the fee test
+              <svg class="icon down" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+            </a>
+            <a class="button outline" href="https://github.com/frost9223/devpilot-ai">
+              <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>
+              View code
+            </a>
+          </div>
+        </div>
+        <a class="screen purple" href="../assets/images/devpilot.png" aria-label="View full-size DevPilot AI screenshot">
+          <img src="../assets/images/devpilot.png" width="1220" height="840" alt="DevPilot AI dashboard with a sample issue queue and an option to investigate a free shipping error.">
+        </a>
+      </section>
+    </div>
+    <section id="example" class="experiment section" aria-labelledby="problem">
+      <div class="wrap">
+        <div class="explanation">
+          <p class="mono">Test walkthrough</p>
+          <h2 id="problem">Is shipping free at exactly $50?</h2>
+          <p>The store promises free shipping on orders of $50 or more. The original Python code used <code>&gt;</code> and charged $5 at the cutoff. Changing it to <code>&gt;=</code> fixed that single case.</p>
+          <p>Try the three closest prices, then compare every cent from $0 to $100. This browser example follows the same rule as the Python test.</p>
+          <a class="text-link" href="https://github.com/frost9223/devpilot-ai/blob/main/tests/test_lab.py#L60-L78">Read the Python test <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#external"/></svg></a>
+        </div>
+        <div class="demo" data-demo="shipping" hidden>
+          <fieldset>
+            <legend>Pick an order subtotal</legend>
+            <div class="choices">
+              <label><input type="radio" name="subtotal" value="4999"><span>$49.99</span></label>
+              <label><input type="radio" name="subtotal" value="5000" checked><span>$50.00</span></label>
+              <label><input type="radio" name="subtotal" value="5001"><span>$50.01</span></label>
+            </div>
+          </fieldset>
+          <div role="status" aria-atomic="true">
+            <dl class="fees">
+              <div><dt>Original fee</dt><dd data-original></dd></div>
+              <div><dt>Fixed fee</dt><dd data-fixed></dd></div>
+            </dl>
+            <p data-shipping></p>
+          </div>
+          <button class="button outline" type="button" data-run>Check all 10,001 subtotals</button>
+          <p data-results role="status"></p>
+        </div>
+        <noscript><div class="demo">At $49.99 both fees are $5. At exactly $50.00 the original fee is $5 and the fixed fee is $0. At $50.01 both versions give free shipping. Only one of the 10,001 subtotals changed.</div></noscript>
+      </div>
+    </section>
+    <div class="case-end wrap">
+      <span class="mono">Next project</span>
+      <a class="text-link" href="north-signal.html">North Signal
+        <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>© Alex Frost</span>
+      <a href="https://github.com/frost9223"><svg class="icon github" aria-hidden="true"><use href="../assets/icons.svg#github"/></svg>GitHub</a>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

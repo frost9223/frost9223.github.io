@@ -1,0 +1,27 @@
+name: Project inquiry
+description: Suggest a project or ask about a collaboration with Alex Frost.
+title: "[Project inquiry] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is a public GitHub issue.** Anyone can read it. Keep confidential information, contact details, and credentials out of your post. For a private conversation, email [Alex Frost](mailto:frost9223@icloud.com).
+  - type: textarea
+    id: project
+    attributes:
+      label: What would you like to build?
+      description: Describe the problem and who would use the result.
+    validations:
+      required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: How can I help?
+      description: For example, you might need an API, a review of a test suite, or help reproducing a bug.
+    validations:
+      required: true
+  - type: input
+    id: public-link
+    attributes:
+      label: Public project link (optional)
+      description: Share a public repository or demo if you have one.

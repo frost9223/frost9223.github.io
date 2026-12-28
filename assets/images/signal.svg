@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="352" viewBox="0 0 720 352" fill="none">
+  <defs>
+    <linearGradient id="bg" x1=".05" y1=".4" x2="1" y2="0">
+      <stop stop-color="#07182e"/><stop offset=".57" stop-color="#0b2848"/><stop offset="1" stop-color="#10445d"/>
+    </linearGradient>
+    <pattern id="ticks" width="48" height="44" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V44" stroke="#a5eafe" stroke-opacity=".14" stroke-width="1.2"/>
+      <path d="M24 20v4m-2-2h4" stroke="#a5eafe" stroke-opacity=".11"/>
+    </pattern>
+    <linearGradient id="fill" x1="0" y1=".1" x2=".2" y2=".98">
+      <stop stop-color="#40efdb" stop-opacity=".55"/><stop offset="1" stop-color="#1691dd" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line">
+      <stop stop-color="#4a86e9"/><stop offset=".6" stop-color="#43dac8"/><stop offset="1" stop-color="#93ffe9"/>
+    </linearGradient>
+    <linearGradient id="lower" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#57c2ff" stop-opacity=".23"/><stop offset="1" stop-color="#57c2ff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="trace" d="M-9 292 19 280l12 6 27-13 13-16 18 4 21-9 18 16 19-2 18-24 19-8 20 5 18-17 13-2 17-15 25-6 13 10 19-7 13 11 16-5 13 9 21-23 13-2 26-22 14-3 23-42 12 7 13-5 19 7 22-26 12-24 18 14 22-8 13 7 23-29 28 21 31-47 18-5 31-19 22 7 38-25"/>
+    <filter id="halo" x="-20%" width="140%" y="-40%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h720v352H0z"/>
+  <path fill="url(#ticks)" d="M0 0h720v352H0z"/>
+  <path d="M-4 305 86 285 112 293 254 226 310 238 375 229 454 158 488 183 545 128 611 145 725 70" stroke="#6397ce" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="5 5"/>
+  <path d="M-9 292 19 280l12 6 27-13 13-16 18 4 21-9 18 16 19-2 18-24 19-8 20 5 18-17 13-2 17-15 25-6 13 10 19-7 13 11 16-5 13 9 21-23 13-2 26-22 14-3 23-42 12 7 13-5 19 7 22-26 12-24 18 14 22-8 13 7 23-29 28 21 31-47 18-5 31-19 22 7 38-25V360H-9Z" fill="url(#fill)"/>
+  <use href="#trace" stroke="url(#line)" stroke-width="9" filter="url(#halo)" opacity=".5"/>
+  <use href="#trace" stroke="url(#line)" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M-10 341 36 320 102 334 155 297 186 311 241 287 278 289 316 300 341 294 379 263 431 261 492 212 527 208 568 230 600 219 681 153 736 168" stroke="#458ac4" stroke-width="2.3"/>
+  <path d="M-10 341 36 320 102 334 155 297 186 311 241 287 278 289 316 300 341 294 379 263 431 261 492 212 527 208 568 230 600 219 681 153 736 168V368H-10Z" fill="url(#lower)"/>
+  <g stroke="#71f6de" stroke-width="1" opacity=".55" stroke-dasharray="4 5"><path d="M526 0v352"/><path d="M376 84h344"/></g>
+  <g fill="#9affed"><circle cx="526" cy="84" r="18" fill-opacity=".2"/><circle cx="526" cy="84" r="7" stroke="#e8fff9" stroke-width="2"/></g>
+</svg>

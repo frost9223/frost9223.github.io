@@ -1,0 +1,20 @@
+{
+  "name": "alex-frost-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alex Frost’s Python and test automation portfolio",
+  "type": "module",
+  "scripts": {
+    "start": "node tests/serve.mjs",
+    "test": "node --test tests/*.test.mjs && playwright test",
+    "test:unit": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1"
+  }
+}
