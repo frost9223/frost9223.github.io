@@ -44,14 +44,31 @@ test('studio navigation and evidence links keep personal and organizational work
   await page.getByRole('link', { name: 'Explore the case study' }).click();
   await expect(page.getByRole('row', { name: '$50.00 $0.00 $5.00' })).toBeVisible();
   await expect(page.getByText('Current scope:')).toBeVisible();
-  await expect(page.getByText('18 synthetic cases:', { exact: false })).toBeVisible();
-  for (const [label, target] of [
-    ['AI Policy', 'ai-policy'], ['Agent Skills', 'agent-skills'],
-    ['Agent Evals', 'agent-evals'], ['Enterprise Workflows', 'enterprise-workflows'],
-  ]) await expect(page.getByRole('link', { name: 'Browse ' + label })).toHaveAttribute('href', org + '/' + target);
+  await expect(page.getByText('18 fictional cases', { exact: false })).toBeVisible();
+  await expect(page.getByText('The engineering source repositories are private', { exact: false })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Read Cedar Cart' })).toHaveAttribute('href', org + '/.github/blob/main/profile/cedar-cart.md');
+  await expect(page.getByRole('link', { name: 'Visit NorthFrost Labs' })).toHaveAttribute('href', org);
   await expect(page.getByRole('link', { name: 'View the public roadmap' })).toHaveAttribute('href', org + '/.github/blob/main/ROADMAP.md');
+  await expect(page.getByRole('link', { name: 'Try the interactive demo' })).toHaveAttribute('href', 'devpilot.html');
   await page.getByRole('link', { name: 'Back to studio' }).click();
   await expect(page.locator('#studio-title')).toBeInViewport();
+});
+
+test('public studio references never point to private engineering repositories', async ({ page }) => {
+  const org = 'https://github.com/NorthFrostLabs';
+  const allowed = new Set([
+    org,
+    org + '/.github/blob/main/profile/cedar-cart.md',
+    org + '/.github/blob/main/ROADMAP.md',
+  ]);
+  for (const path of pages) {
+    await page.goto(path);
+    const links = await page.evaluate(() => [...document.links].map(a => a.href));
+    for (const url of links.filter(url => url.toLowerCase().startsWith(org.toLowerCase()))) {
+      expect(allowed.has(url), url).toBe(true);
+    }
+    await expect(page.locator('body')).not.toContainText('Four public repositories');
+  }
 });
 
 test('contact links go to the right account and inquiry form', async ({ page, context }) => {
@@ -206,7 +223,7 @@ test('without JavaScript visitors can still see examples and contact links', asy
     await expect(page.locator('noscript .demo')).toContainText('10,001');
     await page.getByRole('link', { name: 'NorthFrost Labs' }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('NorthFrost Labs.');
-    await expect(page.getByRole('link', { name: 'Browse AI Policy' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read Cedar Cart' })).toBeVisible();
   } finally {
     await page.close();
   }
