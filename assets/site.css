@@ -344,3 +344,36 @@ nav a:hover, .brand:hover, .project-link:hover { color: var(--blue); }
   .contact, .contact p { color: var(--ink); background: none; }
   .project, .about, .contact { break-inside: avoid; }
 }
+
+/* Keep the personal portfolio and studio identity distinct. */
+.studio { background: #101e38; color: #fff; }
+.studio-grid { display: grid; grid-template-columns: 1.08fr 1fr; align-items: center; gap: clamp(2rem, 6vw, 5rem); }
+.studio-label { color: #a7caff; margin-bottom: .7rem; }
+.studio h2 span { color: #a7caff; }
+.studio-grid > div > p:not(.mono) { color: #e1e8f5; margin-top: 1rem; font-size: 1.08rem; }
+.studio-grid > div > p.studio-note { color: #bacce8; font-size: .93rem; }
+.studio .actions { margin-top: 1.5rem; }
+.studio .outline { color: #fff; background: transparent; border-color: #7890b5; }
+.studio .outline:hover { background: #213958; border-color: #a7caff; }
+.studio :focus-visible { outline-color: #c6dcff; }
+.studio-steps { padding: 0; list-style: none; display: grid; gap: .75rem; }
+.studio-steps li { display: flex; align-items: flex-start; gap: 1rem; border: 1px solid #415879; background: #1a2d4d; border-radius: .7rem; padding: 1rem 1.1rem; }
+.step-num { color: #a7caff; flex: none; margin-top: .15rem; }
+.studio-steps h3 { font-size: 1.12rem; letter-spacing: -.02em; }
+.studio-steps p { color: #d2dff4; font-size: .91rem; margin-top: .3rem; }
+@media (max-width: 46rem) {
+  .studio-grid { grid-template-columns: minmax(0, 1fr); }
+  .studio-grid > div > p:not(.mono) { font-size: 1rem; }
+  .studio-grid > div > p.studio-note { font-size: .93rem; }
+}
+@media (max-width: 34rem) {
+  .bar { flex-wrap: wrap; gap: .1rem .8rem; padding-block: .5rem; }
+  .bar .brand span { display: inline; }
+  .bar nav { order: 3; flex-basis: 100%; justify-content: space-between; gap: .5rem; }
+  nav a { padding-block: .5rem; }
+}
+@media print {
+  .studio { background: none; color: var(--ink); }
+  .studio p, .studio h2 span, .studio .studio-label, .studio .studio-steps p, .studio .step-num { color: var(--ink); }
+  .studio-steps li { background: none; border-color: var(--line); break-inside: avoid; }
+}

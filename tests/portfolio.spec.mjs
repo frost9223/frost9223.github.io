@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 
-const pages = ['/', '/work/north-signal.html', '/work/devpilot.html'];
+const interactiveCases = ['/work/north-signal.html', '/work/devpilot.html'];
+const studioCase = '/work/northfrost-labs.html';
+const pages = ['/', ...interactiveCases, studioCase];
 const identity = 'https://github.com/frost9223';
 const email = 'frost9223@icloud.com';
 test.use({ reducedMotion: 'reduce' });
@@ -27,6 +29,29 @@ test('keyboard skip link, project navigation and return path', async ({ page }) 
   await expect(page.locator('#about-title')).toBeInViewport();
   await page.getByRole('link', { name: 'Back to top' }).click();
   await expect(page.locator('.masthead')).toBeInViewport();
+});
+
+test('studio navigation and evidence links keep personal and organizational work distinct', async ({ page }) => {
+  const org = 'https://github.com/NorthFrostLabs';
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Studio', exact: true }).click();
+  await expect(page.locator('#studio-title')).toBeInViewport();
+  await expect(page.getByRole('link', { name: 'Studio on GitHub' })).toHaveAttribute('href', org);
+  await page.getByRole('link', { name: 'Engineering case study' }).click();
+  await expect(page).toHaveURL(/work\/northfrost-labs\.html$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('NorthFrost Labs.');
+  await expect(page.getByRole('link', { name: 'View organization' })).toHaveAttribute('href', org);
+  await page.getByRole('link', { name: 'Explore the case study' }).click();
+  await expect(page.getByRole('row', { name: '$50.00 $0.00 $5.00' })).toBeVisible();
+  await expect(page.getByText('Current scope:')).toBeVisible();
+  await expect(page.getByText('18 synthetic cases:', { exact: false })).toBeVisible();
+  for (const [label, target] of [
+    ['AI Policy', 'ai-policy'], ['Agent Skills', 'agent-skills'],
+    ['Agent Evals', 'agent-evals'], ['Enterprise Workflows', 'enterprise-workflows'],
+  ]) await expect(page.getByRole('link', { name: 'Browse ' + label })).toHaveAttribute('href', org + '/' + target);
+  await expect(page.getByRole('link', { name: 'View the public roadmap' })).toHaveAttribute('href', org + '/.github/blob/main/ROADMAP.md');
+  await page.getByRole('link', { name: 'Back to studio' }).click();
+  await expect(page.locator('#studio-title')).toBeInViewport();
 });
 
 test('contact links go to the right account and inquiry form', async ({ page, context }) => {
@@ -95,7 +120,7 @@ test('shipping example updates both fees and the full-range result', async ({ pa
 test('real thumbnails open the matching case on touch screens', async ({ browser, baseURL }) => {
   const mobile = await browser.newPage({ baseURL, viewport: {width: 375, height: 812}, hasTouch: true, isMobile: true });
   try {
-    for (const [index, target] of pages.slice(1).entries()) {
+    for (const [index, target] of interactiveCases.entries()) {
       await mobile.goto('/#projects');
       const thumbnail = mobile.locator('.cover').nth(index);
       await thumbnail.scrollIntoViewIfNeeded();
@@ -179,6 +204,9 @@ test('without JavaScript visitors can still see examples and contact links', asy
     await expect(page.locator('noscript .demo')).toContainText('$115.01');
     await page.getByRole('link', { name: 'DevPilot AI', exact: true }).click();
     await expect(page.locator('noscript .demo')).toContainText('10,001');
+    await page.getByRole('link', { name: 'NorthFrost Labs' }).click();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('NorthFrost Labs.');
+    await expect(page.getByRole('link', { name: 'Browse AI Policy' })).toBeVisible();
   } finally {
     await page.close();
   }
