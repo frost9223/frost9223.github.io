@@ -2,7 +2,7 @@
 
 [Portfolio](https://frost9223.github.io/) · [GitHub profile](https://github.com/frost9223) · [Email](mailto:frost9223@icloud.com) · [Public project inquiry](https://github.com/frost9223/frost9223.github.io/issues/new?template=project-inquiry.yml)
 
-I build Python backends and automated tests in Minneapolis. This site lets you try two small examples from my projects.
+I build Python backends and automated tests in Minneapolis. This site lets you try two small examples from my projects and explore how NorthFrost Labs approaches AI engineering.
 
 [![Alex Frost, Python developer and test engineer](assets/images/social.png)](https://frost9223.github.io/)
 
@@ -11,7 +11,9 @@ I build Python backends and automated tests in Minneapolis. This site lets you t
 - [North Signal](https://frost9223.github.io/work/north-signal.html) shows why a trade count can pass while the data is wrong. Change one price by a cent and compare the results with the [Playwright test](https://github.com/frost9223/Coinbase-paper-agent/blob/main/tests/browser_smoke.py#L248-L263).
 - [DevPilot AI](https://frost9223.github.io/work/devpilot.html) compares two shipping rules over 10,001 subtotals. Try the values around $50 and see the [Python regression test](https://github.com/frost9223/devpilot-ai/blob/main/tests/test_lab.py#L60-L78).
 
-These examples run in your browser with fictional data. No sign-in, API keys, or transactions are involved. Public inquiries open a GitHub issue form for you to review. Please use email for private details.
+- [NorthFrost Labs](https://frost9223.github.io/work/northfrost-labs.html) connects a fictional checkout review to the studio’s public worked example and roadmap. It distinguishes offline previews from production capabilities.
+
+The interactive examples run in your browser with fictional data. No sign-in, API keys, or transactions are involved. Public inquiries open a GitHub issue form for you to review. Please use email for private details.
 
 ## Run locally
 
